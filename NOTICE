@@ -1,0 +1,39 @@
+Grum Opensky (구름 자비스 실행 엔진)
+=====================================
+
+This project is a fork of Opensky:
+
+    https://github.com/saadkamal/opensky
+    Copyright (c) 2026 Saad Kamal and Opensky contributors
+
+Opensky is licensed under the MIT License. The original LICENSE file is kept
+verbatim in this repository and is packaged with every build. This NOTICE
+records the fork and its modifications, as the MIT License requires the
+copyright notice and permission notice to be included in all copies or
+substantial portions of the Software.
+
+Fork: grum-opensky (https://github.com/tenhsy-max/grum-opensky)
+Modifications, 2026-12-24 (Phase 1):
+
+  1. Automatic updates are disabled. app/updates.js no longer contacts
+     GitHub or loads electron-updater, and package.json no longer declares
+     an upstream publish feed. The fork cannot overwrite itself with
+     saadkamal/opensky releases.
+  2. app/bridge.js adds a local loopback control bridge for 127.0.0.1 only
+     (GET /health, POST /ask, POST /stop) with a Bearer token from
+     GRUM_OPENSKY_TOKEN or a per-user token file. It enters the same run()
+     pipeline and the same human-in-the-loop review cards as the bar; it
+     never approves or bypasses a safety guard.
+  3. app/grum-defaults.js adds Korean-first, safest-mode defaults
+     (language "ko", reviewMode "all", autoListen false, automaticUpdates
+     false) and an optional free-only custom gateway helper for clover's
+     /v1/opensky path. No key or address is hardcoded.
+  4. package.json renames the fork (name "grum-opensky", productName
+     "Grum Opensky", appId "app.grum.opensky") and points repository fields
+     at tenhsy-max/grum-opensky. README-GRUM.md documents setup and build.
+
+Third-party components keep their own licenses from the upstream repository
+(Electron - MIT, koffi - MIT, ws - MIT, tesseract-wasm and
+@tesseract.js-data/eng - Apache-2.0, electron-updater - MIT, whisper.cpp -
+MIT, llama.cpp - MIT, Qwen3-VL-2B-Instruct GGUF - Apache-2.0). Their license
+files under vendor/ are unchanged.
